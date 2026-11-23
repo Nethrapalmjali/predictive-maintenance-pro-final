@@ -232,7 +232,7 @@ export async function runWhatIf(req: {
 export function getWebSocketUrl(machineId: string): string {
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   const host = window.location.hostname === "localhost" ? "localhost:8000" : window.location.host;
-  return `${protocol}//${host}/ws/stream/${machineId}`;
+  return `${protocol}//${host}/ws/stream/${encodeURIComponent(machineId)}`;
 }
 
 export default apiClient;
