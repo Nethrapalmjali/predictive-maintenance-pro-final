@@ -1,0 +1,10 @@
+# Keep secrets and local artifacts out of the image build context
+node_modules
+.next
+out
+build
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.vercel
