@@ -23,7 +23,7 @@ export default function CSVUploader({ onUpload, isLoading }: CSVUploaderProps) {
     e.preventDefault();
     setDragOver(false);
     const dropped = e.dataTransfer.files[0];
-    if (dropped?.name.endsWith(".csv")) setFile(dropped);
+    if (dropped?.name.toLowerCase().endsWith(".csv")) setFile(dropped);
   }, []);
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +37,9 @@ export default function CSVUploader({ onUpload, isLoading }: CSVUploaderProps) {
   };
 
   const downloadSample = () => {
-    const url = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1") + "/sample-csv";
+    // Same base as lib/api.ts: NEXT_PUBLIC_API_URL has no /api/v1 suffix.
+    const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+    const url = `${base}/api/v1/sample-csv`;
     window.open(url, "_blank");
   };
 
