@@ -74,6 +74,8 @@ export default function CSVUploader({ onUpload, isLoading }: CSVUploaderProps) {
               <button
                 className="btn btn-ghost btn-sm"
                 onClick={(e) => { e.stopPropagation(); setFile(null); }}
+                type="button"
+                aria-label="Remove selected file"
                 style={{ marginLeft: "0.5rem" }}
               >
                 <X size={16} />

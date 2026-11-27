@@ -138,6 +138,7 @@ export default function AgentChat() {
                 type="text" 
                 className="input" 
                 placeholder="Ask about machine health or diagnostic details..." 
+                aria-label="Message the maintenance agent"
                 style={{ paddingRight: "3rem", borderRadius: "100px" }}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -145,6 +146,8 @@ export default function AgentChat() {
             />
             <button 
                 onClick={handleSend}
+                type="button"
+                aria-label="Send message"
                 style={{ position: "absolute", right: "0.5rem", top: "50%", transform: "translateY(-50%)", width: 32, height: 32, borderRadius: "50%", background: "var(--brand-primary)", border: "none", color: "white", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
                 <Send size={16} />
